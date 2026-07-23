@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Base Styles & Reset
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --coral-red: #ff6b6b;
+  --sunny-yellow: #feca57;
+  --sky-blue: #48dbfb;
+  --mint-green: #1dd1a1;
+  --purple-accent: #5f27cd;
+  --text-dark: #2d3436;
+  --bg-light: #f7f9fc;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Page Switcher Logic (Hides inactive views)
+   ========================================================================== */
+.content-container {
+  flex: 1;
+}
+
+.page-section {
+  display: none; /* Hide sections by default */
+  padding: 60px 20px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.page-section.active {
+  display: block; /* Show active section */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back-btn-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+header {
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--coral-red);
+  cursor: pointer;
+}
+
+.logo span {
+  color: var(--sky-blue);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--coral-red);
+}
+
+.btn-nav {
+  background-color: var(--sunny-yellow);
+  padding: 8px 18px;
+  border-radius: 20px;
+  color: var(--text-dark) !important;
+}
+
+.btn-nav:hover {
+  background-color: #ffd32a;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+#hero {
+  background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 100%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+#hero.active {
+  display: flex;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: var(--purple-accent);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background-color: var(--coral-red);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  border: 1px solid #ddd;
+}
+
+.hero-card-decoration {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.floating-badge {
+  background: #ffffff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border: 2px solid var(--sky-blue);
+}
+
+.floating-badge.yellow {
+  border-color: var(--sunny-yellow);
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+#about {
+  text-align: center;
+}
+
+#about h2 {
+  font-size: 2.2rem;
+  color: var(--coral-red);
+  margin-bottom: 15px;
+}
+
+#about p {
+  font-size: 1.1rem;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+#services h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.card-blue { background-color: #e0f8ff; }
+.card-yellow { background-color: #fff9db; }
+.card-green { background-color: #e6fcf5; }
+
+/* ==========================================================================
+   Features Section
+   ========================================================================== */
+#features h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.feature-list {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.check {
+  background: var(--mint-green);
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+#contact {
+  background: linear-gradient(135deg, var(--sky-blue) 0%, var(--purple-accent) 100%);
+  color: #ffffff;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+#contact h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+#contact p {
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 15px;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  color: #888;
+  font-size: 0.9rem;
+  background: #ffffff;
+  border-top: 1px solid #eee;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.2rem; }
+  .nav-container { flex-direction: column; gap: 15px; }
+  nav ul { flex-wrap: wrap; justify-content: center; }
+}
