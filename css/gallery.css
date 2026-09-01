@@ -1,0 +1,168 @@
+/* Styling setup */
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #fcf8f2;
+  color: #333333;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Fredoka', cursive;
+}
+
+/* Page Section visibility */
+.page-section {
+  display: none;
+  padding: 40px 0;
+}
+
+.page-section.active {
+  display: block;
+}
+
+/* Header & Nav */
+.main-header {
+  background: #ffffff;
+  padding: 15px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff5e7e;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #00c2cb;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+}
+
+.btn-nav {
+  background-color: #ff5e7e;
+  color: white !important;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+/* Service Cards Interactive Design */
+.service-card {
+  border: none;
+  border-radius: 20px;
+  padding: 30px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card-blue { background-color: #e8f7ff; }
+.card-yellow { background-color: #fff9e6; }
+.card-green { background-color: #eafaf1; }
+
+.card-icon {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.click-hint {
+  display: inline-block;
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ff5e7e;
+}
+
+/* Dynamic Product Display Cards */
+.product-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.price-tag {
+  font-family: 'Fredoka', cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ff5e7e;
+  margin-bottom: 10px;
+}
+
+/* Custom Buttons */
+.btn-custom {
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background-color: #00c2cb;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #009aa2;
+}
+
+.instruction-text {
+  color: #777;
+  font-size: 1.1rem;
+}
+
+.custom-divider {
+  border-top: 3px dashed #ffd166;
+  opacity: 0.8;
+}
+
+/* Feature Item Setup */
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.check {
+  background: #00c2cb;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
