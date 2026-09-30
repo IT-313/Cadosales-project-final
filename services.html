@@ -1,0 +1,210 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Bloom & Petals | Services</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🌷 Bloom & Petals
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="gallery.html">
+                Gallery
+            </a>
+
+            <a href="services.html" class="active">
+                Services
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="page-title">
+
+            <p class="section-label">
+                WHAT WE OFFER
+            </p>
+
+            <h1>
+                Our Services
+            </h1>
+
+            <p>
+                Choose the service that works best for you.
+            </p>
+
+        </section>
+
+
+        <section class="services">
+
+
+            <div
+                class="service-card"
+                onclick="openService('delivery')"
+            >
+
+                <div class="service-icon">
+                    🚚
+                </div>
+
+                <h2>
+                    Delivery
+                </h2>
+
+                <p>
+                    Have your flowers delivered to your
+                    loved one's location.
+                </p>
+
+                <span class="learn-more">
+                    View Process →
+                </span>
+
+            </div>
+
+
+            <div
+                class="service-card"
+                onclick="openService('walkin')"
+            >
+
+                <div class="service-icon">
+                    🏪
+                </div>
+
+                <h2>
+                    Walk-in Order
+                </h2>
+
+                <p>
+                    Visit our shop and choose your flowers
+                    personally.
+                </p>
+
+                <span class="learn-more">
+                    View Process →
+                </span>
+
+            </div>
+
+
+            <div
+                class="service-card"
+                onclick="openService('reservation')"
+            >
+
+                <div class="service-icon">
+                    📅
+                </div>
+
+                <h2>
+                    Reservation
+                </h2>
+
+                <p>
+                    Reserve your flowers ahead of time for
+                    your special occasion.
+                </p>
+
+                <span class="learn-more">
+                    View Process →
+                </span>
+
+            </div>
+
+
+            <div
+                class="service-card"
+                onclick="openService('pickup')"
+            >
+
+                <div class="service-icon">
+                    📦
+                </div>
+
+                <h2>
+                    Ready for Pick-up
+                </h2>
+
+                <p>
+                    Order ahead and pick up your flowers
+                    when they are ready.
+                </p>
+
+                <span class="learn-more">
+                    View Process →
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SERVICE POPUP -->
+
+    <div id="serviceModal" class="modal">
+
+        <div class="modal-box service-modal-box">
+
+            <button
+                class="close-btn"
+                onclick="closeService()"
+            >
+                ×
+            </button>
+
+            <div id="serviceContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <p>
+            © 2026 Bloom & Petals. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
+```

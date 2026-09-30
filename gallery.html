@@ -1,296 +1,497 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WonderKids | Learning, Play & Creativity</title>
-  
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"> 
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Custom Style -->
-  <link rel="stylesheet" href="css/style.css">
-</head> 
-<body> 
- 
-  <!-- Navigation Bar --> 
-  <header class="main-header"> 
-    <div class="nav-container container"> 
-      <div class="logo" onclick="showSection('hero')">Wonder<span>Kids</span> 🎈</div> 
-      <nav> 
-        <ul class="nav-links"> 
-          <li><a href="#" onclick="showSection('about')">About Us</a></li> 
-          <li><a href="#" onclick="showSection('services')">What We Do</a></li> 
-          <li><a href="#" onclick="showSection('features')">Why Choose Us</a></li> 
-          <li><a href="#" onclick="showSection('contact')" class="btn-nav">Get in Touch</a></li> 
-        </ul> 
-      </nav> 
-    </div> 
-  </header> 
- 
-  <main class="content-container"> 
- 
-    <!-- Home / Hero View --> 
-    <section id="hero" class="page-section active"> 
-      <div class="hero-content text-center"> 
-        <h1>Where Imagination Takes Flight! ✨</h1> 
-        <p>We create safe, engaging, and joyful experiences designed to nurture curiosity and bring bright smiles to every child.</p> 
-        <div class="hero-buttons"> 
-          <a href="#" onclick="showSection('services')" class="btn btn-primary btn-custom">Explore Programs</a> 
-          <a href="#" onclick="showSection('about')" class="btn btn-secondary btn-custom">Our Story</a> 
-        </div> 
-      </div> 
-      <div class="hero-card-decoration"> 
-        <div class="floating-badge badge-1">🎨 Creative & Fun</div> 
-        <div class="floating-badge badge-2">🛡️ 100% Safe</div> 
-      </div> 
-    </section> 
- 
-    <!-- About Section --> 
-    <section id="about" class="page-section"> 
-      <div class="container text-center"> 
-        <h2>Designed with Heart for Little Explorers ❤️</h2> 
-        <p class="section-desc">At WonderKids, we believe childhood is a magical time for discovery. Our mission is to support kids' growth through interactive play, creative workshops, and safe, enriching environments where every child feels valued and inspired.</p> 
-        <div class="back-btn-container mt-4"> 
-          <button onclick="showSection('hero')" class="btn btn-outline-secondary btn-custom">← Back to Home</button> 
-        </div> 
-      </div> 
-    </section> 
- 
-    <!-- Services / Offerings --> 
-    <section id="services" class="page-section"> 
-      <div class="container text-center"> 
-        <h2>What We Offer</h2> 
-        <p class="instruction-text">I-click ang bisan asa nga card sa ubos aron makita ang atong kauban nga mga produkto! 👇</p>
-        
-        <!-- Service Cards Grid -->
-        <div class="row g-4 justify-content-center mt-2"> 
-           
-          <!-- Interactive Play -->
-          <div class="col-md-4">
-            <div class="card service-card card-blue h-100" onclick="showProducts('play')"> 
-              <div class="card-icon">🚀</div> 
-              <h3>Interactive Play</h3> 
-              <p>Fun, hands-on activities that foster teamwork, problem-solving, and active physical play.</p> 
-              <span class="click-hint">Click to see Play Toys ➔</span>
-            </div> 
-          </div>
 
-          <!-- Creative Arts -->
-          <div class="col-md-4">
-            <div class="card service-card card-yellow h-100" onclick="showProducts('arts')"> 
-              <div class="card-icon">🎨</div> 
-              <h3>Creative Arts</h3> 
-              <p>Painting, crafts, and storytelling sessions to let your child's imagination run wild.</p> 
-              <span class="click-hint">Click to see Art Kits ➔</span>
-            </div> 
-          </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-          <!-- Early Learning -->
-          <div class="col-md-4">
-            <div class="card service-card card-green h-100" onclick="showProducts('learning')"> 
-              <div class="card-icon">🌱</div> 
-              <h3>Early Learning</h3> 
-              <p>Gentle, curiosity-driven educational experiences designed to build lifelong skills.</p> 
-              <span class="click-hint">Click to see Learning Kits ➔</span>
-            </div> 
-          </div>
+    <title>Bloom & Petals | Gallery</title>
 
-        </div> 
+    <link rel="stylesheet" href="css/style.css">
 
-        <!-- DYNAMIC PRODUCTS DISPLAY SECTION -->
-        <div id="product-display-area" class="mt-5 d-none">
-          <hr class="my-5 custom-divider">
-          <h3 id="product-category-title" class="mb-4">Related Products</h3>
-          
-          <div class="row g-4" id="products-container">
-            <!-- Dynamic product cards will be injected here via JS -->
-          </div>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            🌷 Bloom & Petals
         </div>
 
-        <div class="back-btn-container mt-5"> 
-          <button onclick="showSection('hero')" class="btn btn-outline-secondary btn-custom">← Back to Home</button> 
-        </div> 
-      </div> 
-    </section> 
- 
-    <!-- Why Choose Us / Features --> 
-    <section id="features" class="page-section"> 
-      <div class="container text-center"> 
-        <h2>Why Parents & Kids Love Us</h2> 
-        <div class="feature-list mt-4 text-start mx-auto" style="max-width: 600px;"> 
-          <div class="feature-item"> 
-            <span class="check">✔</span> 
-            <div> 
-              <h4>Safety First Always</h4> 
-              <p>Every activity and product meets the highest safety standards for complete peace of mind.</p> 
-            </div> 
-          </div> 
-          <div class="feature-item"> 
-            <span class="check">✔</span> 
-            <div> 
-              <h4>Caring Professionals</h4> 
-              <p>Our team is passionate, patient, and trained in early child development.</p> 
-            </div> 
-          </div> 
-          <div class="feature-item"> 
-            <span class="check">✔</span> 
-            <div> 
-              <h4>Inclusive & Positive</h4> 
-              <p>We build environments that encourage confidence, kindness, and inclusion.</p> 
-            </div> 
-          </div> 
-        </div> 
-        <div class="back-btn-container mt-4"> 
-          <button onclick="showSection('hero')" class="btn btn-outline-secondary btn-custom">← Back to Home</button> 
-        </div> 
-      </div> 
-    </section> 
- 
-    <!-- Contact / Call to Action --> 
-    <section id="contact" class="page-section"> 
-      <div class="container text-center"> 
-        <h2>Ready to Join the Fun? 🌟</h2> 
-        <p>Have questions or want to learn more about our upcoming programs? Reach out to us today!</p> 
-        <form class="contact-form mx-auto mt-4" style="max-width: 500px;" onsubmit="event.preventDefault(); alert('Thank you for reaching out!');"> 
-          <div class="mb-3"><input type="text" class="form-control" placeholder="Your Name" required></div>
-          <div class="mb-3"><input type="email" class="form-control" placeholder="Your Email Address" required></div>
-          <div class="mb-3"><textarea class="form-control" placeholder="How can we help you and your little one?" rows="4" required></textarea></div>
-          <button type="submit" class="btn btn-primary btn-custom w-100">Send Message</button> 
-        </form> 
-        <div class="back-btn-container mt-4"> 
-          <button onclick="showSection('hero')" class="btn btn-outline-secondary btn-custom">← Back to Home</button> 
-        </div> 
-      </div> 
-    </section> 
- 
-  </main> 
- 
-  <!-- Footer --> 
-  <footer class="mt-5 py-4 text-center"> 
-    <div class="container"> 
-      <p class="mb-0">&copy; 2026 WonderKids Company. Made with care for kids and parents everywhere.</p> 
-    </div> 
-  </footer> 
- 
-  <!-- JavaScript --> 
-  <script> 
-    // Database sa mga Produkto alang sa matag Service
-    const productData = {
-      play: [
-        {
-          title: "Fun Play Kit 🧸",
-          desc: "A colorful play kit that encourages creativity, imagination, and fun.",
-          price: "₱499",
-          img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "Building Blocks 🧩",
-          desc: "Colorful building blocks that help improve creativity and problem-solving skills.",
-          price: "₱349",
-          img: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=800&q=80"
-        }
-      ],
-      arts: [
-        {
-          title: "Creative Art Set 🎨",
-          desc: "A fun art set for children who love drawing, coloring, and creating.",
-          price: "₱299",
-          img: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "Activity Kit 🌟",
-          desc: "An exciting activity kit filled with creative activities for kids.",
-          price: "₱449",
-          img: "https://images.unsplash.com/photo-1594784055418-0d2f9b8b5e8f?auto=format&fit=crop&w=800&q=80"
-        }
-      ],
-      learning: [
-        {
-          title: "Learning Toys 🚀",
-          desc: "Educational toys designed to make learning enjoyable and exciting.",
-          price: "₱399",
-          img: "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "Story Books 📚",
-          desc: "Colorful story books that help children discover new ideas and adventures.",
-          price: "₱199",
-          img: "https://images.unsplash.com/photo-1594736797933-d0d9c0f6f3e4?auto=format&fit=crop&w=800&q=80"
-        }
-      ]
-    };
+        <nav>
 
-    // Switch section views
-    function showSection(sectionId) { 
-      const sections = document.querySelectorAll('.page-section'); 
-      sections.forEach(section => { 
-        section.classList.remove('active'); 
-      }); 
- 
-      const targetSection = document.getElementById(sectionId); 
-      if (targetSection) { 
-        targetSection.classList.add('active'); 
-      } 
-      
-      window.scrollTo({ top: 0, behavior: 'smooth' }); 
-    } 
+            <a href="index.html">
+                Home
+            </a>
 
-    // Dynamic Product Display Function
-    function showProducts(category) {
-      const displayArea = document.getElementById('product-display-area');
-      const container = document.getElementById('products-container');
-      const categoryTitle = document.getElementById('product-category-title');
-      
-      // Clear previous products
-      container.innerHTML = '';
-      
-      const categoryNames = {
-        play: 'Interactive Play Toys & Kits 🚀',
-        arts: 'Creative Arts & Craft Supplies 🎨',
-        learning: 'Early Learning & Story Books 📚'
-      };
+            <a href="gallery.html" class="active">
+                Gallery
+            </a>
 
-      categoryTitle.innerText = categoryNames[category] || 'Featured Products';
+            <a href="services.html">
+                Services
+            </a>
 
-      // Load products for the selected category
-      const selectedProducts = productData[category] || [];
-      
-      selectedProducts.forEach(product => {
-        const productHTML = `
-          <div class="col-md-6 col-lg-4 mx-auto">
-            <div class="card product-card h-100 shadow-sm">
-              <img src="${product.img}" class="card-img-top" alt="${product.title}">
-              <div class="card-body text-center d-flex flex-column justify-content-between">
-                <div>
-                  <h3>${product.title}</h3>
-                  <p class="text-muted">${product.desc}</p>
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="page-title">
+
+            <p class="section-label">
+                OUR FLOWERS
+            </p>
+
+            <h1>
+                Choose Your Favorites 🌸
+            </h1>
+
+            <p>
+                Pick one or more flowers for your order.
+            </p>
+
+        </section>
+
+
+        <section class="gallery">
+
+
+            <!-- LILY -->
+
+            <div class="flower-card">
+
+                <img src="images/lily.webp" alt="Lily">
+
+                <div class="flower-info">
+
+                    <h3>
+                        Lily
+                    </h3>
+
+                    <p>
+                        Fresh and elegant lily flowers.
+                    </p>
+
+                    <h4>
+                        ₱35.00 each
+                    </h4>
+
+                    <button
+                        class="order-btn"
+                        onclick="openOrder('Lily', 35)"
+                    >
+                        Order Now
+                    </button>
+
                 </div>
-                <div>
-                  <p class="price-tag">${product.price}</p>
-                  <button class="btn btn-primary btn-custom w-100">View Product</button>
-                </div>
-              </div>
+
             </div>
-          </div>
-        `;
-        container.innerHTML += productHTML;
-      });
 
-      // Show display section
-      displayArea.classList.remove('d-none');
-      
-      // Scroll smoothly down to the products
-      displayArea.scrollIntoView({ behavior: 'smooth' });
-    }
-  </script> 
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-</body> 
+            <!-- ROSE -->
+
+            <div class="flower-card">
+
+               <img src="images/rose.jpg" alt="Rose">
+
+                <div class="flower-info">
+
+                    <h3>
+                        Rose
+                    </h3>
+
+                    <p>
+                        A classic flower for someone special.
+                    </p>
+
+                    <h4>
+                        ₱40.00 each
+                    </h4>
+
+                    <button
+                        class="order-btn"
+                        onclick="openOrder('Rose', 40)"
+                    >
+                        Order Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- TULIP -->
+
+            <div class="flower-card">
+
+               <img src="images/tulip.jpg" alt="Tulip">
+
+                <div class="flower-info">
+
+                    <h3>
+                        Tulip
+                    </h3>
+
+                    <p>
+                        Colorful and beautiful tulips.
+                    </p>
+
+                    <h4>
+                        ₱45.00 each
+                    </h4>
+
+                    <button
+                        class="order-btn"
+                        onclick="openOrder('Tulip', 45)"
+                    >
+                        Order Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUNFLOWER -->
+
+            <div class="flower-card">
+
+               <img src="images/sunflower.jpg" alt="Sunflower">
+
+                <div class="flower-info">
+
+                    <h3>
+                        Sunflower
+                    </h3>
+
+                    <p>
+                        Bright flowers that bring happiness.
+                    </p>
+
+                    <h4>
+                        ₱50.00 each
+                    </h4>
+
+                    <button
+                        class="order-btn"
+                        onclick="openOrder('Sunflower', 50)"
+                    >
+                        Order Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOUQUET -->
+
+            <div class="flower-card">
+
+               <img src="images/bouquet.webp" alt="Flower Bouquet">
+
+                <div class="flower-info">
+
+                    <h3>
+                        Flower Bouquet
+                    </h3>
+
+                    <p>
+                        A beautiful mixed flower bouquet.
+                    </p>
+
+                    <h4>
+                        ₱350.00
+                    </h4>
+
+                    <button
+                        class="order-btn"
+                        onclick="openOrder('Flower Bouquet', 350)"
+                    >
+                        Order Now
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- ORDER POPUP -->
+
+    <div id="orderModal" class="modal">
+
+        <div class="modal-box">
+
+            <button
+                class="close-btn"
+                onclick="closeOrder()"
+            >
+                ×
+            </button>
+
+
+            <h2>
+                🌷 Place Your Order
+            </h2>
+
+            <p class="modal-subtitle">
+                Add as many flowers as you want.
+            </p>
+
+
+            <!-- FLOWER LIST -->
+
+            <div class="flower-selection">
+
+                <h3>
+                    Choose Flowers
+                </h3>
+
+
+                <div class="selection-item">
+
+                    <div>
+                        <strong>Lily</strong>
+                        <small>₱35.00 each</small>
+                    </div>
+
+                    <input
+                        type="number"
+                        min="0"
+                        value="0"
+                        id="lilyQty"
+                    >
+
+                </div>
+
+
+                <div class="selection-item">
+
+                    <div>
+                        <strong>Rose</strong>
+                        <small>₱40.00 each</small>
+                    </div>
+
+                    <input
+                        type="number"
+                        min="0"
+                        value="0"
+                        id="roseQty"
+                    >
+
+                </div>
+
+
+                <div class="selection-item">
+
+                    <div>
+                        <strong>Tulip</strong>
+                        <small>₱45.00 each</small>
+                    </div>
+
+                    <input
+                        type="number"
+                        min="0"
+                        value="0"
+                        id="tulipQty"
+                    >
+
+                </div>
+
+
+                <div class="selection-item">
+
+                    <div>
+                        <strong>Sunflower</strong>
+                        <small>₱50.00 each</small>
+                    </div>
+
+                    <input
+                        type="number"
+                        min="0"
+                        value="0"
+                        id="sunflowerQty"
+                    >
+
+                </div>
+
+
+                <div class="selection-item">
+
+                    <div>
+                        <strong>Bouquet</strong>
+                        <small>₱350.00 each</small>
+                    </div>
+
+                    <input
+                        type="number"
+                        min="0"
+                        value="0"
+                        id="bouquetQty"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- WRAPPING -->
+
+            <div class="order-section">
+
+                <h3>
+                    Wrapping
+                </h3>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="wrapping"
+                        value="0"
+                        checked
+                    >
+                    No Wrap
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="wrapping"
+                        value="20"
+                    >
+                    Normal Wrap (+₱20)
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="wrapping"
+                        value="50"
+                    >
+                    Bouquet Wrap (+₱50)
+                </label>
+
+            </div>
+
+
+            <!-- SERVICE -->
+
+            <div class="order-section">
+
+                <h3>
+                    Service
+                </h3>
+
+                <select id="orderService">
+
+                    <option value="">
+                        -- Choose Service --
+                    </option>
+
+                    <option value="Delivery">
+                        🚚 Delivery
+                    </option>
+
+                    <option value="Walk-in Order">
+                        🏪 Walk-in Order
+                    </option>
+
+                    <option value="Reservation">
+                        📅 Reservation
+                    </option>
+
+                    <option value="Ready for Pick-up">
+                        📦 Ready for Pick-up
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CUSTOMER -->
+
+            <div class="order-section">
+
+                <h3>
+                    Your Information
+                </h3>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Your Name"
+                >
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Email (Optional)"
+                >
+
+                <textarea
+                    id="specialMessage"
+                    placeholder="Special instructions..."
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="order-total">
+
+                <span>
+                    Total:
+                </span>
+
+                <strong id="orderTotal">
+                    ₱0.00
+                </strong>
+
+            </div>
+
+
+            <button
+                class="place-order-btn"
+                onclick="placeOrder()"
+            >
+                Place Order
+            </button>
+
+
+            <p id="orderMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        <p>
+            © 2026 Bloom & Petals. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
 </html>
